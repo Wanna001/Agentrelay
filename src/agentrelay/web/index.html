@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentRelay · 本地协作</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<aside>
+  <div class="brand">
+    <svg viewBox="0 0 44 44" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="brandBg" x1="2" y1="2" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#0d8275"/>
+          <stop offset="100%" stop-color="#08534c"/>
+        </linearGradient>
+      </defs>
+      <rect x="1" y="1" width="42" height="42" rx="13" fill="url(#brandBg)"/>
+      <path d="M12 14h16l-4-4m4 4-4 4M32 30H16l4 4m-4-4 4-4" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="11" cy="14" r="3" fill="#80ebc7"/>
+      <circle cx="33" cy="30" r="3" fill="#80ebc7"/>
+    </svg>
+    <div>AgentRelay<small>本地协作中心</small></div>
+  </div>
+  <nav id="nav" aria-label="主菜单"></nav>
+  <div class="asideEnd">
+    <button data-do="theme" id="themeNav">外观主题</button>
+    <button data-do="help" id="guide">使用说明</button>
+    <button data-do="shutdown" id="stopBtn" class="stop-link">停止本地服务</button>
+    <div class="local" id="serverMeta">仅本机回环 · 127.0.0.1</div>
+  </div>
+</aside>
+<div class="workspace">
+  <header>
+    <div class="crumb"><b id="projectName">AgentRelay</b> <span>/</span> <b id="crumb">协作现场</b></div>
+    <button class="search" data-do="search" id="searchOpen">搜索任务与协作者</button>
+    <div id="signal" role="status">正在连接本机服务…</div>
+    <button class="square" id="themeBtn" data-do="theme" aria-label="外观与主题" title="外观与主题">◐</button>
+    <button class="square" id="reload" data-do="refresh" aria-label="立即刷新" title="立即刷新">↻</button>
+  </header>
+  <main>
+    <div id="warnings"></div>
+    <div class="heading">
+      <div>
+        <h1 id="title">协作现场</h1>
+        <div class="hint" id="sub"></div>
+      </div>
+      <div id="actions"></div>
+    </div>
+    <div id="body"><div class="box pad">正在加载实时工作台数据…</div></div>
+  </main>
+</div>
+<dialog id="drawer" aria-labelledby="dtitle">
+  <div class="dhead">
+    <h2 id="dtitle"></h2>
+    <button class="square" aria-label="关闭" title="关闭详情" data-do="close">✕</button>
+  </div>
+  <div id="notice"></div>
+  <div id="detail"></div>
+</dialog>
+<div id="toast" role="status"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
